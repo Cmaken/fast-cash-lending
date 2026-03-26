@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en"></html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>FastCash Lending | Apply for a Loan</title>
+  <!-- Google Fonts & simple styling -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+   < body> {
+      background: linear-gradient(145deg, #e0eaf4 0%, #cfdef3 100%);
+      font-family: 'Inter', sans-serif;
+      padding: 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* main card container */
+    .loan-container {
+      max-width: 580px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* header */
+    .brand-header {
+      background: #0b2b40;
+      padding: 1.8rem 2rem;
+      color: white;
+      text-align: center;
+    }
+    .brand-header h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+    .brand-header h1 i {
+      margin-right: 8px;
+      color: #f5b042;
+    }
+    .brand-header p {
+      font-size: 0.9rem;
+      opacity: 0.85;
+      margin-top: 8px;
+    }
+
+    /* content area */
+    .content-panel {
+      padding: 2rem 2rem 2rem 2rem;
+    }
+
+    /* fee alert box */
+    .fee-alert {
+      background: #fff7e5;
+      border-left: 6px solid #e67e22;
+      padding: 1rem 1.2rem;
+      border-radius: 1rem;
+      margin-bottom: 1.8rem;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .fee-alert i {
+      font-size: 1.9rem;
+      color: #e67e22;
+    }
+    .fee-alert .alert-text {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #5a3a1a;
+    }
+    .fee-alert .alert-text strong {
+      font-size: 1.2rem;
+      color: #c0392b;
+    }
+
+    /* form groups */
+    .form-group {
+      margin-bottom: 1.4rem;
+    }
+    label {
+      font-weight: 600;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      color: #1f3e48;
+    }
+    label i {
+      width: 20px;
+      color: #2c7a6e;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      font-family: 'Inter', sans-serif;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 1rem;
+      background: #fefefe;
+      transition: 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #0b2b40;
+      box-shadow: 0 0 0 3px rgba(11,43,64,0.2);
+    }
+
+    /* loan amount row */
+    .loan-amount-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .loan-amount-row input {
+      flex: 2;
+    }
+    .loan-amount-row .currency-badge {
+      background: #eef2f5;
+      padding: 0 14px;
+      border-radius: 2rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #1f5e6e;
+    }
+
+    /* payment simulation box */
+    .payment-box {
+      background: #f1f9fe;
+      border-radius: 1.2rem;
+      padding: 1.2rem;
+      margin: 1.6rem 0;
+      border: 1px solid #cbe4f0;
+    }
+    .payment-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      color: #0b2b40;
+    }
+    .payment-detail {
+      background: white;
+      padding: 0.8rem 1rem;
+      border-radius: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .payment-detail span:first-child {
+      color: #4a6272;
+    }
+    .payment-detail .amount {
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #1f5e6e;
+    }
+    .fee-highlight {
+      background: #fff1e0;
+      border-left: 3px solid #e67e22;
+    }
+    .fee-highlight .amount {
+      color: #e67e22;
+    }
+
+    /* action button */
+    .apply-btn {
+      width: 100%;
+      background: #0b2b40;
+      border: none;
+      padding: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: white;
+      border-radius: 2rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 12px;
+      margin-bottom: 10px;
+    }
+    .apply-btn i {
+      font-size: 1.2rem;
+    }
+    .apply-btn:hover {
+      background: #124e63;
+      transform: scale(0.99);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+    }
+    .apply-btn:disabled {
+      background: #9aaeb7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* info note */
+    .info-note {
+      font-size: 0.7rem;
+      text-align: center;
+      color: #6f8f9c;
+      margin-top: 1.2rem;
+      border-top: 1px solid #e2edf2;
+      padding-top: 1rem;
+    }
+
+    /* Modal styles (payment confirmation) */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s ease;
+    }
+    .modal-overlay.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .modal-card {
+      background: white;
+      max-width: 460px;
+      width: 90%;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      text-align: center;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.3);
+      transform: scale(0.95);
+      transition: 0.2s;
+    }
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+    .modal-card i.fa-circle-check {
+      font-size: 3.5rem;
+      color: #2ecc71;
+      margin-bottom: 0.8rem;
+    }
+    .modal-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .modal-card .loan-summary {
+      background: #f4f9fc;
+      padding: 1rem;
+      border-radius: 1rem;
+      margin: 1rem 0;
+      text-align: left;
+    }
+    .modal-card button {
+      background: #0b2b40;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 2rem;
+      color: white;
+      font-weight: 600;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .close-modal {
+      background: #e2e8f0;
+      color: #2d3e4b;
+      margin-left: 8px;
+    }
+    .flex-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+    .error-message {
+      color: #c0392b;
+      font-size: 0.75rem;
+      margin-top: 5px;
+      margin-left: 8px;
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+    hr {
+      margin: 10px 0;
+    }
+    @media (max-width: 500px) {
+      .content-panel {
+        padding: 1.5rem;
+      }
+      .loan-amount-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="loan-container">
+  <div class="brand-header">
+    <h1><i class="fas fa-hand-holding-usd"></i> FastCash Lending</h1>
+    <p>Instant loans up to 50,000 KSH • Fast approval</p>
+  </div>
+
+  <div class="content-panel">
+    <!-- mandatory fee notice -->
+    <div class="fee-alert">
+      <i class="fas fa-shield-alt"></i>
+      <div class="alert-text">
+        🔒 <strong>Processing fee: 200 KSH</strong> — Required before loan disbursement.<br>
+        One-time non-refundable application fee.
+      </div>
+    </div>
+
+    <!-- loan application form -->
+    <form id="loanForm">
+      <div class="form-group">
+        <label><i class="fas fa-user"></i> Full name</label>
+        <input type="text" id="fullName" placeholder="e.g. James Mwangi" required>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-phone-alt"></i> Phone number (Safaricom/Airtel)</label>
+        <input type="tel" id="phone" placeholder="07XX XXX XXX" required>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-coins"></i> Loan amount (KSH)</label>
+        <div class="loan-amount-row">
+          <input type="number" id="loanAmount" placeholder="1000 - 50000" min="1000" max="50000" step="500" value="5000">
+          <div class="currency-badge">KSH</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label><i class="fas fa-calendar-week"></i> Repayment period</label>
+        <select id="repaymentPeriod">
+          <option value="7">7 days</option>
+          <option value="14">14 days</option>
+          <option value="30" selected>30 days</option>
+          <option value="60">60 days</option>
+        </select>
+      </div>
+
+      <!-- Payment simulation box: shows fee + total due -->
+      <div class="payment-box">
+        <div class="payment-title">
+          <i class="fas fa-receipt"></i> Payment summary
+        </div>
+        <div class="payment-detail">
+          <span>Loan principal</span>
+          <span class="amount" id="displayPrincipal">0 KSH</span>
+        </div>
+        <div class="payment-detail fee-highlight">
+          <span><i class="fas fa-hand-holding-usd"></i> Processing fee (mandatory)</span>
+          <span class="amount">200 KSH</span>
+        </div>
+        <div class="payment-detail">
+          <span>Interest (5% flat)</span>
+          <span class="amount" id="displayInterest">0 KSH</span>
+        </div>
+        <hr>
+        <div class="payment-detail" style="background:#eef3f7; font-weight:800;">
+          <span>Total repayment amount</span>
+          <span class="amount" id="displayTotalRepay">0 KSH</span>
+        </div>
+        <div style="font-size:0.7rem; margin-top:8px; color:#2c6e5c;">
+          <i class="fas fa-info-circle"></i> After paying 200 KSH fee, loan amount (principal) will be sent to your mobile money.
+        </div>
+      </div>
+
+      <button type="button" id="applyLoanBtn" class="apply-btn">
+        <i class="fas fa-lock"></i> Pay 200 KSH & Apply
+      </button>
+      <div class="info-note">
+        <i class="fas fa-mobile-alt"></i> M-Pesa / Airtel Money payment simulation • Secure SSL
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL for payment simulation (M-Pesa style) -->
+<div id="paymentModal" class="modal-overlay">
+  <div class="modal-card">
+    <i class="fas fa-circle-check"></i>
+    <h3>Confirm Payment</h3>
+    <p style="margin-bottom: 8px;">You are about to pay the <strong>200 KSH processing fee</strong> to FastCash Lending.</p>
+    <div class="loan-summary" id="modalSummary">
+      <!-- dynamic summary -->
+    </div>
+    <div class="flex-btns">
+      <button id="confirmPaymentBtn"><i class="fas fa-check-circle"></i> Confirm & Pay</button>
+      <button id="cancelModalBtn" class="close-modal"><i class="fas fa-times"></i> Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL after payment (loan granted simulation) -->
+<div id="successModal" class="modal-overlay">
+  <div class="modal-card">
+    <i class="fas fa-check-circle" style="color: #2ecc71; font-size: 3.5rem;"></i>
+    <h3>✅ Payment Successful!</h3>
+    <div id="successMessageBox"></div>
+    <button id="closeSuccessBtn">Close</button>
+  </div>
+</div>
+
+<script>
+  // DOM elements
+  const loanAmountInput = document.getElementById('loanAmount');
+  const repaymentSelect = document.getElementById('repaymentPeriod');
+  const displayPrincipalSpan = document.getElementById('displayPrincipal');
+  const displayInterestSpan = document.getElementById('displayInterest');
+  const displayTotalRepaySpan = document.getElementById('displayTotalRepay');
+  const applyBtn = document.getElementById('applyLoanBtn');
+  const fullNameInput = document.getElementById('fullName');
+  const phoneInput = document.getElementById('phone');
+
+  // modal references
+  const paymentModal = document.getElementById('paymentModal');
+  const confirmPayBtn = document.getElementById('confirmPaymentBtn');
+  const cancelModalBtn = document.getElementById('cancelModalBtn');
+  const successModal = document.getElementById('successModal');
+  const closeSuccessBtn = document.getElementById('closeSuccessBtn');
+  const modalSummaryDiv = document.getElementById('modalSummary');
+
+  // Helper: update loan summary (principal, interest, total)
+  function updateLoanPreview() {
+    let principal = parseFloat(loanAmountInput.value);
+    if (isNaN(principal) || principal < 1000) principal = 1000;
+    if (principal > 50000) principal = 50000;
+    // clamp value in input field
+    if (principal < 1000) loanAmountInput.value = 1000;
+    if (principal > 50000) loanAmountInput.value = 50000;
+    principal = parseFloat(loanAmountInput.value);
+    
+    // simple interest: 5% flat of principal
+    const interestRate = 0.05;
+    const interest = principal * interestRate;
+    const totalRepay = principal + interest;
+    
+    displayPrincipalSpan.innerText = Math.round(principal).toLocaleString() + ' KSH';
+    displayInterestSpan.innerText = Math.round(interest).toLocaleString() + ' KSH';
+    displayTotalRepaySpan.innerText = Math.round(totalRepay).toLocaleString() + ' KSH';
+  }
+
+  // Real-time update
+  loanAmountInput.addEventListener('input', function(e) {
+    let val = parseFloat(e.target.value);
+    if (val < 1000) e.target.value = 1000;
+    if (val > 50000) e.target.value = 50000;
+    updateLoanPreview();
+  });
+  repaymentSelect.addEventListener('change', updateLoanPreview);
+  updateLoanPreview();
+
+  // Helper: validate form before opening payment modal
+  function validateFormForPayment() {
+    const fullName = fullNameInput.value.trim();
+    const phone = phoneInput.value.trim();
+    let loanAmount = parseFloat(loanAmountInput.value);
+    
+    if (!fullName) {
+      alert("❌ Please enter your full name.");
+      fullNameInput.focus();
+      return false;
+    }
+    if (fullName.length < 3) {
+      alert("❌ Full name must be at least 3 characters.");
+      return false;
+    }
+    if (!phone) {
+      alert("❌ Phone number is required.");
+      phoneInput.focus();
+      return false;
+    }
+    // simple Kenyan phone pattern (07xx, 01xx, 254...)
+    const phoneRegex = /^(07|01|\+254|254)\d{8,9}$/;
+    if (!phoneRegex.test(phone.replace(/\s/g, ''))) {
+      alert("❌ Please enter a valid Kenyan phone number (e.g., 0712345678 or +254712345678).");
+      return false;
+    }
+    if (isNaN(loanAmount) || loanAmount < 1000) {
+      alert("❌ Loan amount must be at least 1,000 KSH.");
+      return false;
+    }
+    if (loanAmount > 50000) {
+      alert("❌ Maximum loan amount is 50,000 KSH.");
+      return false;
+    }
+    return true;
+  }
+
+  // Build modal summary content
+  function populateModalSummary() {
+    const name = fullNameInput.value.trim() || "Customer";
+    const phone = phoneInput.value.trim() || "N/A";
+    let principal = parseFloat(loanAmountInput.value);
+    if (isNaN(principal)) principal = 5000;
+    const period = repaymentSelect.options[repaymentSelect.selectedIndex]?.text || "30 days";
+    const interest = principal * 0.05;
+    const totalRepay = principal + interest;
+    
+    modalSummaryDiv.innerHTML = `
+      <div style="margin-bottom: 10px;"><strong>👤 Applicant:</strong> ${escapeHtml(name)}</div>
+      <div><strong>📞 Phone:</strong> ${escapeHtml(phone)}</div>
+      <div><strong>💰 Loan requested:</strong> ${Math.round(principal).toLocaleString()} KSH</div>
+      <div><strong>⏱ Repayment:</strong> ${period}</div>
+      <div><strong>📈 Interest (5%):</strong> ${Math.round(interest).toLocaleString()} KSH</div>
+      <div><strong>🔁 Total due:</strong> ${Math.round(totalRepay).toLocaleString()} KSH</div>
+      <hr style="margin: 12px 0;">
+      <div style="background:#fff2df; padding: 8px; border-radius: 14px; text-align:center;">
+        💸 <strong>Immediate fee: 200 KSH</strong> (processing)
+      </div>
+    `;
+  }
+  
+  // simple escape to avoid injection
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+      return c;
+    });
+  }
+
+  // open payment confirmation modal
+  function openPaymentModal() {
+    if (!validateFormForPayment()) return false;
+    populateModalSummary();
+    paymentModal.classList.add('active');
+    return true;
+  }
+
+  // simulate M-Pesa payment (STK push) & after success -> loan granted
+  function processPaymentAndLoan() {
+    // Simulate payment gateway delay
+    applyBtn.disabled = true;
+    applyBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Processing payment...';
+    
+    // Artificial network delay to simulate M-Pesa request
+    setTimeout(() => {
+      // In real world, you'd integrate with payment API.
+      // We'll assume the payment is successful (200 KSH paid).
+      // Build loan grant data
+      const fullName = fullNameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      let principal = parseFloat(loanAmountInput.value);
+      if (isNaN(principal)) principal = 5000;
+      const periodValue = repaymentSelect.value;
+      const periodText = repaymentSelect.options[repaymentSelect.selectedIndex]?.text;
+      const interest = principal * 0.05;
+      const totalRepay = principal + interest;
+      
+      // store loan record in localStorage (demo)
+      const loanRecord = {
+        fullName: fullName,
+        phone: phone,
+        principal: principal,
+        interest: interest,
+        totalRepay: totalRepay,
+        repaymentDays: periodValue,
+        feePaid: 200,
+        date: new Date().toISOString(),
+        loanStatus: "DISBURSED (pending transfer)"
+      };
+      // save to localStorage to show "active loan" simulation
+      let loansHistory = JSON.parse(localStorage.getItem('fastcash_loans') || '[]');
+      loansHistory.push(loanRecord);
+      localStorage.setItem('fastcash_loans', JSON.stringify(loansHistory));
+      
+      // close payment modal
+      paymentModal.classList.remove('active');
+      
+      // prepare success message
+      const successMsgDiv = document.getElementById('successMessageBox');
+      successMsgDiv.innerHTML = `
+        <div style="text-align:left; background:#f0faf4; padding: 1rem; border-radius: 1rem; margin: 1rem 0;">
+          <p><i class="fas fa-check-circle" style="color:#2ecc71;"></i> <strong>Fee of 200 KSH received!</strong></p>
+          <p>Loan approved: <strong>${Math.round(principal).toLocaleString()} KSH</strong> will be sent to <strong>${escapeHtml(phone)}</strong> within minutes.</p>
+          <p>📅 Repayment: ${periodText} | Total due: ${Math.round(totalRepay).toLocaleString()} KSH</p>
+          <p style="font-size:0.8rem; margin-top: 8px;">🔁 Transaction ID: FCL-${Math.floor(Math.random()*1000000)}</p>
+          <p><i class="fas fa-envelope"></i> A confirmation SMS has been sent.</p>
+        </div>
+        <p style="font-size:0.85rem;">Thank you for choosing FastCash Lending. Your loan is being processed.</p>
+      `;
+      successModal.classList.add('active');
+      
+      // reset button state
+      applyBtn.disabled = false;
+      applyBtn.innerHTML = '<i class="fas fa-lock"></i> Pay 200 KSH & Apply';
+      
+      // Optionally reset form? we keep it but maybe clear after close?
+    }, 1500);
+  }
+
+  // Event: apply button click -> open payment modal
+  applyBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    openPaymentModal();
+  });
+  
+  // Confirm payment inside modal
+  confirmPayBtn.addEventListener('click', () => {
+    // double-check validation again just in case modal was open too long
+    if (!validateFormForPayment()) {
+      paymentModal.classList.remove('active');
+      alert("Form validation failed. Please re-enter details.");
+      return;
+    }
+    processPaymentAndLoan();
+  });
+  
+  // Cancel modals
+  cancelModalBtn.addEventListener('click', () => {
+    paymentModal.classList.remove('active');
+  });
+  
+  closeSuccessBtn.addEventListener('click', () => {
+    successModal.classList.remove('active');
+    // optional: clear sensitive? but keep user info for convenience
+    // you may also reset form fields after loan success?
+    // but we leave them as is.
+  });
+  
+  // Also clicking on modal overlay background to close
+  window.addEventListener('click', (e) => {
+    if (e.target === paymentModal) paymentModal.classList.remove('active');
+    if (e.target === successModal) successModal.classList.remove('active');
+  });
+  
+  // Additional helper: ensure loan amount min/max on blur
+  loanAmountInput.addEventListener('blur', function() {
+    let v = parseFloat(this.value);
+    if (isNaN(v)) v = 1000;
+    if (v < 1000) v = 1000;
+    if (v > 50000) v = 50000;
+    this.value = v;
+    updateLoanPreview();
+  });
+  
+  // Prefill demo data to show good example (optional)
+  fullNameInput.value = "Peter Ochieng";
+  phoneInput.value = "0712345678";
+  loanAmountInput.value = "8000";
+  updateLoanPreview();
+</script>
+</body>
+</html>
